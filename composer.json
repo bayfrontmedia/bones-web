@@ -25,16 +25,27 @@
     "preferred-install": "dist"
   },
   "require": {
-    "php": "^8.0",
+    "php": "^8.2",
     "bayfrontmedia/bones": "^5.4",
     "bayfrontmedia/bones-service-webapp": "^1.7",
     "bayfrontmedia/translation": "^2.1"
   },
   "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "phpunit/phpunit": "^9.6"
   },
   "autoload": {
     "psr-4": {
       "App\\": "app/"
     }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "App\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "analyse": "phpstan analyse",
+    "test": "phpunit"
   }
 }

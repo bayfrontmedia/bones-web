@@ -5,12 +5,51 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+- `[Unreleased]` for upcoming features.
 - `Added` for new features.
 - `Changed` for changes in existing functionality.
 - `Deprecated` for soon-to-be removed features.
 - `Removed` for now removed features.
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
+
+## [5.1.0] - 2026.12.22
+
+### Added
+
+- Tested up to PHP v8.5
+- Added optional Bones `v5.4` values to the app config file
+- Added `locale.cookie.path`, `locale.cookie.domain`, `locale.cookie.secure`, `locale.cookie.http_only` and `locale.cookie.same_site` values to the web app config file. 
+These are set to their default value
+- Added PHPUnit tests, PHPStan analysis and a GitHub Actions workflow
+- Added `.gitattributes` file
+
+### Changed
+
+- Updated to work with Bones `v5.4`
+- Updated the minimum PHP version to `8.2`, which was already required by Bones
+- Updated all Composer dependencies
+- `deploy:app` console command ensures the Git target exists before entering maintenance mode
+- `deploy:app` console command can be run from any directory
+- Updated the DigitalOcean deploy build command
+- GitHub Actions workflow ensures `composer.lock` can be installed on each supported PHP version
+- Updated documentation
+
+### Fixed
+
+- Fixed the 404 page being sent with a `200` HTTP status code
+- Fixed `deploy:app` console command continuing, and returning a successful exit code, when a step failed. 
+The deployment now stops, and remains in maintenance mode if already entered
+- Fixed `deploy:app` console command failing to update the cache when a cached class no longer exists
+- Fixed `composer.lock` containing a dependency which required PHP `8.4`
+
+### Security
+
+- `deploy:app` console command escapes the target argument
+- Messages of 5xx exceptions are hidden when not in debug mode (see `app.hide_exception_messages`). 
+The maintenance mode message is still returned
+- Removed the `X-Application-Version` response header, which exposed the installed Bones version
+- `APP_KEY` is encrypted when using the DigitalOcean deploy template
 
 ## [5.0.0] - 2025.11.05
 

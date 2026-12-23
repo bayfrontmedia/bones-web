@@ -12,6 +12,8 @@ use Bayfront\Translation\TranslationException;
  *
  * This controller should only be resolved by the exception handler,
  * which will have already set the response status code.
+ *
+ * It is not used in debug mode, or when the request accepts a JSON response.
  */
 class Errors extends WebAppController
 {
@@ -37,12 +39,11 @@ class Errors extends WebAppController
     /**
      * 404
      *
-     * @param array $data (Exception data)
+     * @param array<string, mixed> $data (Exception data)
      * @return void
      * @throws WebAppServiceException
      * @throws TranslationException
      */
-
     public function error404(array $data): void
     {
 
@@ -51,7 +52,7 @@ class Errors extends WebAppController
                 'title' => $this->webAppService->translate->get('common.404_title')
             ],
             'exception' => $data
-        ]);
+        ], 404); // The status code would otherwise be reset to 200
 
     }
 

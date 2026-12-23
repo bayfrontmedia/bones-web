@@ -2,9 +2,9 @@
 
 View-related filters.
 
-| Subscription (method)       | Filter          | Priority |
-|-----------------------------|-----------------|----------|
-| [addData](#adddata)         | `veil.data`     | 10       |
+| Subscription (method) | Filter                 | Priority |
+|-----------------------|------------------------|----------|
+| [addData](#adddata)   | `webapp.response.data` | 10       |
 
 ## addData
 

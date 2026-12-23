@@ -29,14 +29,14 @@ or you can use the `php bones make:key` command to generate a key you can define
 
 Update all configuration files at `config/*.php` as needed. ([See configuration](configuration.md))
 
-### Set file permissions
+## Set file permissions
 
 The web server must have write permissions to the `storage/app` directory.
 Typically, this is done by granting the `www-data` group ownership and write access:
 
 ```shell
-chgrp -R www-data /path/to/storage/app
-chmod -R 775 /path/to/storage/app
+mkdir -p storage/app/temp
+sudo chown -R www-data:www-data storage/app
 ```
 
 ## Deployment
@@ -52,4 +52,4 @@ To deploy to DigitalOcean app platform:
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/bayfrontmedia/bones-web/tree/master&refcode=7e41d0ac1ab5)
 
 When deploying to DigitalOcean, be sure to update the environment variables in `.do/deploy.template.yaml`
-and encrypt the `APP_KEY` and applicable `DB_*` values.
+as needed. The `APP_KEY` value will be encrypted.

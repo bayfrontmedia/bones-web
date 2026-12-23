@@ -7,10 +7,11 @@ spec:
         branch: master
         repo: bayfrontmedia/bones-web
         deploy_on_push: true
-      build_command: php bones down && php bones cache:save && php bones up
+      build_command: php bones cache:save
       run_command: heroku-php-apache2 public/
       envs:
         - key: APP_KEY
+          type: SECRET
           value: "SECURE_APP_KEY"
         - key: APP_DEBUG
           value: "false"

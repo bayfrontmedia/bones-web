@@ -4,7 +4,6 @@ namespace App\Events;
 
 use Bayfront\Bones\Abstracts\EventSubscriber;
 use Bayfront\Bones\Application\Services\Events\EventSubscription;
-use Bayfront\Bones\Application\Utilities\App;
 use Bayfront\Bones\Interfaces\EventSubscriberInterface;
 use Bayfront\HttpResponse\Response;
 
@@ -19,7 +18,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct(Response $response)
     {
         $this->response = $response;
@@ -28,7 +26,6 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
         return [
@@ -37,17 +34,15 @@ class BootstrapEvents extends EventSubscriber implements EventSubscriberInterfac
     }
 
     /**
-     * Add Bones values to the HTTP response headers.
+     * Add the X-Application header to the HTTP response.
      *
      * @return void
      */
-
     public function modifyResponseHeaders(): void
     {
 
         $this->response->setHeaders([
-            'X-Application' => 'Bones',
-            'X-Application-Version' => App::getBonesVersion()
+            'X-Application' => 'Bones'
         ]);
 
     }

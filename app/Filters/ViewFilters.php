@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection */
 
 namespace App\Filters;
 
@@ -19,7 +19,6 @@ class ViewFilters extends FilterSubscriber implements FilterSubscriberInterface
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct(Router $router)
     {
         $this->router = $router;
@@ -28,7 +27,6 @@ class ViewFilters extends FilterSubscriber implements FilterSubscriberInterface
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
         return [
@@ -39,10 +37,9 @@ class ViewFilters extends FilterSubscriber implements FilterSubscriberInterface
     /**
      * Add data to the $data array.
      *
-     * @param array $data
-     * @return array
+     * @param array<mixed> $data
+     * @return array<mixed>
      */
-
     public function addData(array $data): array
     {
         return array_merge($data, [
