@@ -33,7 +33,7 @@ This project is open source and available under the [MIT License](LICENSE).
 ## Requirements
 
 * PHP `^8.2` (Tested up to `8.5`)
-* npm
+* Node.js `20.9` or newer, with npm
 
 ## Installation
 

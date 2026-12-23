@@ -29,6 +29,8 @@ These are set to their default value
 - Updated to work with Bones `v5.4`
 - Updated the minimum PHP version to `8.2`, which was already required by Bones
 - Updated all Composer dependencies
+- Updated all npm dependencies. `webpack-cli` now requires Node.js `20.9` or newer
+- Denied the unused `@parcel/watcher` npm install script
 - `deploy:app` console command ensures the Git target exists before entering maintenance mode
 - `deploy:app` console command can be run from any directory
 - Updated the DigitalOcean deploy build command
