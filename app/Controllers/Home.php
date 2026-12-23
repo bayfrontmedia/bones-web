@@ -31,7 +31,7 @@ class Home extends WebAppController
     }
 
     /**
-     * @param array $params
+     * @param array<string, mixed> $params
      * @return void
      * @throws WebAppServiceException
      */

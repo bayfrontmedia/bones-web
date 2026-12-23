@@ -17,9 +17,14 @@ use Bayfront\BonesService\WebApp\Utilities\VeilData;
  *
  *   - app.version
  *   - bones.version
+ *   - exception.error
  *   - page.title
  *
  */
+
+/** @var array<string, string> $error */
+$error = VeilData::get('exception.error', []);
+
 ?>
 @section:content
 
@@ -37,9 +42,9 @@ use Bayfront\BonesService\WebApp\Utilities\VeilData;
 
 <div class="inline-block mx-auto my-4">
     <ul class="mx-auto text-left">
-        <li>Message: <code class="text-red-500"><?php echo VeilData::get('exception.error.message'); ?></code></li>
-        <li>Type: <code class="text-red-500"><?php echo VeilData::get('exception.error.type'); ?></code></li>
-        <li>Status: <code class="text-red-500"><?php echo VeilData::get('exception.error.status'); ?></code></li>
+        <li>Message: <code class="text-red-500"><?php echo $error['message']; ?></code></li>
+        <li>Type: <code class="text-red-500"><?php echo $error['type']; ?></code></li>
+        <li>Status: <code class="text-red-500"><?php echo $error['status']; ?></code></li>
     </ul>
 </div>
 

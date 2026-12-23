@@ -15,7 +15,7 @@ The [Translation](https://github.com/bayfrontmedia/translation) library is added
 
 Translations are saved in `resources/translations`.
 
-The default locale is taken from the `app.locale.default` config value, with a fallback to `en`.
+The default locale is taken from the `webapp.locale.default` config value, with a fallback to `en`.
 
 ### Web app service
 

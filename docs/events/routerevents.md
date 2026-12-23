@@ -15,10 +15,10 @@ The following routes have been defined:
 | Name      | Path        | Filtered |
 |-----------|-------------|----------|
 | `storage` | `/storage`  | No       |
- | N/A       | `/status` * | No       |
- | `home`    | `/`         | Yes      |
+| N/A       | `/status` * | No       |
+| `home`    | `/`         | Yes      |
 
-* The `/status` route exists as an example of returning a simple JSON server status response.
+\* The `/status` route exists as an example of returning a simple JSON server status response.
 
 ### Filtered
 

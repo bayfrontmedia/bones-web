@@ -15,8 +15,8 @@ use Bayfront\BonesService\WebApp\Utilities\VeilData;
  *
  * Data:
  *
- *   - webapp.locale.all
  *   - webapp.locale.current
+ *   - webapp.locale.valid
  *   - webapp.public.brand.logo
  *   - webapp.public.brand.name
  *
@@ -40,10 +40,15 @@ use Bayfront\BonesService\WebApp\Utilities\VeilData;
                         class="tc-form-select min-w-3xs">
 
                     <?php
-                    foreach (VeilData::get('webapp.locale.valid', []) as $locale) {
+
+                    /** @var array<int, string> $valid_locales */
+                    $valid_locales = VeilData::get('webapp.locale.valid', []);
+
+                    $current_locale = VeilData::get('webapp.locale.current', '');
+
+                    foreach ($valid_locales as $locale) {
 
                         $selected = '';
-                        $current_locale = VeilData::get('webapp.locale.current', '');
 
                         if ($current_locale == $locale) {
                             $selected = ' selected';

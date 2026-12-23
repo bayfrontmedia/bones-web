@@ -28,7 +28,11 @@ use Bayfront\Translation\Translate;
 // Translate
 
 $adapter = new Local(App::resourcesPath('/translations'));
-$translate = new Translate($adapter, App::getConfig('webapp.locale.default', 'en'), true);
+
+/** @var string $default_locale */
+$default_locale = App::getConfig('webapp.locale.default', 'en');
+
+$translate = new Translate($adapter, $default_locale, true);
 
 $container->set('Bayfront\Translation\Translate', $translate);
 $container->setAlias('translate', 'Bayfront\Translation\Translate');

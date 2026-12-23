@@ -16,7 +16,6 @@ class ConsoleFilters extends FilterSubscriber implements FilterSubscriberInterfa
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct()
     {
 
@@ -25,23 +24,21 @@ class ConsoleFilters extends FilterSubscriber implements FilterSubscriberInterfa
     /**
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
 
         return [
             new FilterSubscription('about.bones', [$this, 'addAppVersion'], 10)
         ];
-
+        
     }
 
     /**
      * Add app version to the about:bones console command.
      *
-     * @param array $data
-     * @return array
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
-
     public function addAppVersion(array $data): array
     {
         $data['App version'] = App::getConfig('app.version', 'UNKNOWN');

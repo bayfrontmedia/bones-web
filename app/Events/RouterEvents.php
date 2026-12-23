@@ -24,7 +24,6 @@ class RouterEvents extends EventSubscriber implements EventSubscriberInterface
     /**
      * The container will resolve any dependencies.
      */
-
     public function __construct(FilterService $filter, Response $response, Router $router)
     {
         $this->filter = $filter;
@@ -40,7 +39,6 @@ class RouterEvents extends EventSubscriber implements EventSubscriberInterface
      *
      * @inheritDoc
      */
-
     public function getSubscriptions(): array
     {
         return [
@@ -53,12 +51,20 @@ class RouterEvents extends EventSubscriber implements EventSubscriberInterface
      *
      * @return void
      */
-
     public function addRoutes(): void
     {
 
-        $this->router->setHost(App::getConfig('router.host'))
-            ->setRoutePrefix(App::getConfig('router.route_prefix')) // Unfiltered
+        /** @var string $host */
+        $host = App::getConfig('router.host');
+
+        /** @var string $route_prefix */
+        $route_prefix = App::getConfig('router.route_prefix');
+
+        /** @var string $filtered_prefix */
+        $filtered_prefix = $this->filter->doFilter('router.route_prefix', $route_prefix);
+
+        $this->router->setHost($host)
+            ->setRoutePrefix($route_prefix) // Unfiltered
             ->addNamedRoute('/storage', 'storage')
             ->get('/status', function () {
                 $this->response->sendJson([
@@ -72,7 +78,7 @@ class RouterEvents extends EventSubscriber implements EventSubscriberInterface
                     ]
                 ]);
             }, ['locale_exclude' => true])
-            ->setRoutePrefix($this->filter->doFilter('router.route_prefix', App::getConfig('router.route_prefix'))) // Filtered
+            ->setRoutePrefix($filtered_prefix) // Filtered
             ->addFallback('ANY', function () {
                 App::abort(404);
             })
