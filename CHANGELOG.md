@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [5.2.0] - 2026.12.25
+
+### Changed
+
+- Updated to work with Bones `v5.5`
+
 ## [5.1.0] - 2026.12.22
 
 ### Added
@@ -52,6 +58,12 @@ The deployment now stops, and remains in maintenance mode if already entered
 The maintenance mode message is still returned
 - Removed the `X-Application-Version` response header, which exposed the installed Bones version
 - `APP_KEY` is encrypted when using the DigitalOcean deploy template
+
+## [5.1.0] - Unreleased
+
+### Changed
+
+- Updated to work with Bones `v5.5`
 
 ## [5.0.0] - 2025.11.05
 

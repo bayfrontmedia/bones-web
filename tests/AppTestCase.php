@@ -82,16 +82,17 @@ abstract class AppTestCase extends TestCase
     }
 
     /**
+     * @param array<string, string> $env
      * @return array{code: int, output: string}
      */
-    protected function runHttp(string $path = '/'): array
+    protected function runHttp(string $path = '/', array $env = []): array
     {
-        return $this->runFile('/public/index.php', [], [
+        return $this->runFile('/public/index.php', [], array_merge([
             'REQUEST_METHOD' => 'GET',
             'HTTP_HOST' => 'localhost',
             'REQUEST_URI' => $path,
             'REMOTE_ADDR' => '10.0.0.1'
-        ]);
+        ], $env));
     }
 
     /**
