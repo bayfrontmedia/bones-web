@@ -17,6 +17,21 @@ class HttpTest extends AppTestCase
         ');
     }
 
+    /**
+     * Trust the proxy used by the REMOTE_ADDR of each request.
+     */
+    private function trustProxy(): void
+    {
+
+        $file = $this->dir . '/config/app.php';
+        $config = str_replace("'trusted_proxies' => []", "'trusted_proxies' => ['10.0.0.0/8']", $this->readFile($file), $count);
+
+        $this->assertSame(1, $count);
+
+        $this->writeFile($file, $config);
+
+    }
+
     public function testHome(): void
     {
 
@@ -90,6 +105,51 @@ class HttpTest extends AppTestCase
 
         $this->assertSame(0, $this->runCli(['up'])['code']);
         $this->assertStringNotContainsString('503', $this->runHttp('/en')['output']);
+
+    }
+
+    /**
+     * Forwarded headers can be set by any client, so they must only be used when sent by a trusted proxy.
+     */
+    public function testMaintenanceModeAllowListOnlyTrustsConfiguredProxies(): void
+    {
+
+        $this->setEnv('APP_DEBUG', 'false');
+
+        $this->assertSame(0, $this->runCli(['down', '--allow=1.1.1.1'])['code']);
+
+        $forwarded = ['HTTP_X_FORWARDED_FOR' => '1.1.1.1'];
+
+        // No trusted proxies (default)
+
+        $this->assertStringContainsString('<title>Home</title>', $this->runHttp('/en', ['REMOTE_ADDR' => '1.1.1.1'])['output']);
+        $this->assertStringContainsString('<strong>Status:</strong> 503', $this->runHttp('/en', $forwarded)['output']);
+
+        // Trusted proxy
+
+        $this->trustProxy();
+
+        $this->assertStringContainsString('<title>Home</title>', $this->runHttp('/en', $forwarded)['output']);
+        $this->assertStringContainsString('<strong>Status:</strong> 503', $this->runHttp('/en', $forwarded + ['REMOTE_ADDR' => '2.2.2.2'])['output']);
+
+    }
+
+    /**
+     * A proxy which terminates HTTPS must be trusted, or assets are blocked by the browser as mixed content.
+     */
+    public function testForwardedHttpsUrlsRequireTrustedProxy(): void
+    {
+
+        $forwarded = ['HTTP_X_FORWARDED_PROTO' => 'https'];
+
+        $this->assertStringContainsString('"http://localhost/storage/assets/css/app.css', $this->runHttp('/en', $forwarded)['output']);
+
+        $this->trustProxy();
+
+        $output = $this->runHttp('/en', $forwarded)['output'];
+
+        $this->assertStringContainsString('"https://localhost/storage/assets/css/app.css', $output);
+        $this->assertStringNotContainsString('http://localhost', $output);
 
     }
 
