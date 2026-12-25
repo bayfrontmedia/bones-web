@@ -26,7 +26,7 @@
   },
   "require": {
     "php": "^8.2",
-    "bayfrontmedia/bones": "^5.4",
+    "bayfrontmedia/bones": "^5.5",
     "bayfrontmedia/bones-service-webapp": "^1.7",
     "bayfrontmedia/translation": "^2.1"
   },

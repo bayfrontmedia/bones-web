@@ -53,6 +53,12 @@ The maintenance mode message is still returned
 - Removed the `X-Application-Version` response header, which exposed the installed Bones version
 - `APP_KEY` is encrypted when using the DigitalOcean deploy template
 
+## [5.1.0] - Unreleased
+
+### Changed
+
+- Updated to work with Bones `v5.5`
+
 ## [5.0.0] - 2025.11.05
 
 ### Added
